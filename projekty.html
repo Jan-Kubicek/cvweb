@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="cs"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekty · Jan Kubíček</title>
+<meta name="description" content="Osobní portfolio Jana Kubíčka – kybernetická bezpečnost, SOC, Threat Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="nav"><div class="nav-inner">
+<a href="index.html" class="brand">jan<span class="dot">.</span>kubicek<span class="dot">_</span></a>
+<button class="burger" aria-label="Menu">≡</button>
+<nav><ul class="nav-links">
+<li><a href="index.html" data-key="home">Domů</a></li>
+<li><a href="o-mne.html" data-key="about">O mně</a></li>
+<li><a href="vzdelani.html" data-key="edu">Vzdělání</a></li>
+<li><a href="zkusenosti.html" data-key="exp">Zkušenosti</a></li>
+<li><a href="certifikaty.html" data-key="cert">Certifikáty</a></li>
+<li><a href="projekty.html" data-key="proj">Projekty</a></li>
+<li><a href="kontakt.html" data-key="kon">Kontakt</a></li>
+</ul></nav>
+<div class="nav-right"><a href="https://github.com/Jan-Kubicek" target="_blank" aria-label="GitHub">↗ GitHub</a></div>
+</div></header>
+<main>
+<section style="padding-top:8rem"><div class="container">
+<div class="section-head"><div class="section-kicker">// projects</div>
+<h2 class="section-title"><span class="num">05.</span>Praktické projekty</h2>
+<p class="section-sub">Výběr osobních a školních projektů z různých oblastí – od mobilních aplikací po webové systémy.</p></div>
+<div class="proj-grid"><article class="proj reveal">
+<div class="proj-img"><img src="images/project-nhl.jpg" alt="NHL – Aplikace sledování zápasů" loading="lazy"></div>
+<div class="proj-body">
+<h3>NHL – Aplikace sledování zápasů</h3>
+<p>Mobilní aplikace pro sledování výsledků a statistik NHL zápasů. Přehledné zobrazení tabulek, výsledků a detailů utkání.</p>
+<div class="proj-tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">API</span></div>
+<a class="proj-link" href="https://github.com/Jan-Kubicek" target="_blank">↗ Zobrazit na GitHubu</a>
+</div></article><article class="proj reveal">
+<div class="proj-img"><img src="images/project-flights.jpg" alt="Vyhledávání letenek" loading="lazy"></div>
+<div class="proj-body">
+<h3>Vyhledávání letenek</h3>
+<p>Webová aplikace pro vyhledávání a porovnávání letenek. Backend v Javě, frontend ve Vaadinu, databázová vrstva na MariaDB.</p>
+<div class="proj-tags"><span class="tag">Java</span><span class="tag">Vaadin</span><span class="tag">JS</span><span class="tag">MariaDB</span></div>
+<a class="proj-link" href="https://github.com/Jan-Kubicek" target="_blank">↗ Zobrazit na GitHubu</a>
+</div></article><article class="proj reveal">
+<div class="proj-img"><img src="images/project-logistics.jpg" alt="Logistická aplikace" loading="lazy"></div>
+<div class="proj-body">
+<h3>Logistická aplikace</h3>
+<p>Webová aplikace pro správu logistických procesů – evidence zboží, skladové pohyby a reportovací rozhraní.</p>
+<div class="proj-tags"><span class="tag">PHP</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">MariaDB</span></div>
+<a class="proj-link" href="https://github.com/Jan-Kubicek" target="_blank">↗ Zobrazit na GitHubu</a>
+</div></article><article class="proj reveal">
+<div class="proj-img"><img src="images/project-recipes.jpg" alt="Receptář" loading="lazy"></div>
+<div class="proj-body">
+<h3>Receptář</h3>
+<p>Webová aplikace pro ukládání, správu a vyhledávání receptů. Databázová vrstva na MongoDB pro flexibilní ukládání dat.</p>
+<div class="proj-tags"><span class="tag">JavaScript</span><span class="tag">MongoDB</span><span class="tag">NoSQL</span><span class="tag">CRUD</span></div>
+<a class="proj-link" href="https://github.com/Jan-Kubicek" target="_blank">↗ Zobrazit na GitHubu</a>
+</div></article></div>
+</div></section>
+</main>
+<footer><div class="container">
+<p>© <span id="year"></span> Jan Kubíček · Hradec Králové · <a href="https://github.com/Jan-Kubicek" target="_blank">github.com/Jan-Kubicek</a></p>
+<p style="margin-top:.5rem;opacity:.6">// stay curious. stay secure.</p>
+</div></footer>
+<script>
+// activate current nav link
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  if(a.getAttribute('href')===location.pathname.split('/').pop()||(a.getAttribute('href')==='index.html'&&['','index.html'].includes(location.pathname.split('/').pop())))
+    a.classList.add('active');
+});
+</script>
+<script src="javascript.js"></script></body></html>

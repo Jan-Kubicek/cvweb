@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="cs"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O mně · Jan Kubíček</title>
+<meta name="description" content="Osobní portfolio Jana Kubíčka – kybernetická bezpečnost, SOC, Threat Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="nav"><div class="nav-inner">
+<a href="index.html" class="brand">jan<span class="dot">.</span>kubicek<span class="dot">_</span></a>
+<button class="burger" aria-label="Menu">≡</button>
+<nav><ul class="nav-links">
+<li><a href="index.html" data-key="home">Domů</a></li>
+<li><a href="o-mne.html" data-key="about">O mně</a></li>
+<li><a href="vzdelani.html" data-key="edu">Vzdělání</a></li>
+<li><a href="zkusenosti.html" data-key="exp">Zkušenosti</a></li>
+<li><a href="certifikaty.html" data-key="cert">Certifikáty</a></li>
+<li><a href="projekty.html" data-key="proj">Projekty</a></li>
+<li><a href="kontakt.html" data-key="kon">Kontakt</a></li>
+</ul></nav>
+<div class="nav-right"><a href="https://github.com/Jan-Kubicek" target="_blank" aria-label="GitHub">↗ GitHub</a></div>
+</div></header>
+<main>
+<section style="padding-top:8rem"><div class="container">
+<div class="section-head"><div class="section-kicker">// whoami</div>
+<h2 class="section-title"><span class="num">01.</span>O mně</h2></div>
+<div class="about-grid">
+<div class="about-text">
+<p>Jsem student navazujícího magisterského programu <strong>Aplikované informatiky na Univerzitě Hradec Králové</strong> (1. ročník, nástup září 2025). Ve své bakalářské práci jsem se věnoval <strong>modelování hrozeb v kybernetické bezpečnosti</strong> a v rámci diplomové práce se zaměřuji na <strong>etický hacking a modelování kybernetických útoků s využitím Attack Trees</strong>.</p>
+<p>Vedle studia pracuji na vlastních projektech, aktivně se vzdělávám prostřednictvím certifikovaných kurzů od Cisco, IBM, Google a NÚKIB a participuji na tvorbě a úpravě LaTeX výukových materiálů z matematiky pro studenty navazujícího studia na fakultě FIM.</p>
+<p>Mým cílem je stát se plnohodnotným specialistou na kybernetickou bezpečnost se zaměřením na <strong>threat intelligence, penetrační testování a bezpečnostní architekturu</strong>.</p>
+
+<div class="tag-group" style="margin-top:2rem">
+<h5>Bezpečnost &amp; Analýza</h5>
+<div class="tags">
+<span class="tag">Threat Modelling</span><span class="tag">Cyber Threat Intelligence</span><span class="tag">Threat Hunting</span><span class="tag">Vulnerability Assessment</span><span class="tag">Penetration Testing</span><span class="tag">SOC</span><span class="tag">Incident Response</span><span class="tag">SIEM</span><span class="tag">Attack Trees</span>
+</div></div>
+<div class="tag-group">
+<h5>Programování &amp; Web</h5>
+<div class="tags">
+<span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">C#</span><span class="tag">SQL</span>
+</div></div>
+<div class="tag-group">
+<h5>Nástroje &amp; Platformy</h5>
+<div class="tags">
+<span class="tag">GitHub</span><span class="tag">UML</span><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">MariaDB</span><span class="tag">MongoDB</span><span class="tag">OOP</span><span class="tag">LaTeX</span><span class="tag">MS Office</span><span class="tag">AI</span>
+</div></div>
+</div>
+<div class="about-side">
+<h4>// info</h4>
+<ul>
+<li><b>Lokace</b><span>Hradec Králové, CZ</span></li>
+<li><b>Status</b><span style="color:var(--green)">● dostupný</span></li>
+<li><b>Studium</b><span>UHK · Ing.</span></li>
+<li><b>GitHub</b><span><a href="https://github.com/Jan-Kubicek">Jan-Kubicek</a></span></li>
+</ul>
+<h4>// jazyky</h4>
+<ul>
+<li><b>🇨🇿 Čeština</b><span>rodný</span></li>
+<li><b>🇬🇧 Angličtina</b><span>pokročilá</span></li>
+<li><b>🇷🇺 Ruština</b><span>komunikační</span></li>
+</ul>
+</div></div></div></section>
+</main>
+<footer><div class="container">
+<p>© <span id="year"></span> Jan Kubíček · Hradec Králové · <a href="https://github.com/Jan-Kubicek" target="_blank">github.com/Jan-Kubicek</a></p>
+<p style="margin-top:.5rem;opacity:.6">// stay curious. stay secure.</p>
+</div></footer>
+<script>
+// activate current nav link
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  if(a.getAttribute('href')===location.pathname.split('/').pop()||(a.getAttribute('href')==='index.html'&&['','index.html'].includes(location.pathname.split('/').pop())))
+    a.classList.add('active');
+});
+</script>
+<script src="javascript.js"></script></body></html>
