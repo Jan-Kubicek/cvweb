@@ -40,11 +40,17 @@
 
 <div class="contact-card">
 <h3>// napište mi</h3>
-<form id="contact-form">
-<div class="form-row"><label>Jméno</label><input type="text" name="name" required placeholder="Vaše jméno"></div>
-<div class="form-row"><label>E-mail</label><input type="email" name="email" required placeholder="vy@firma.cz"></div>
-<div class="form-row"><label>Zpráva</label><textarea name="msg" required placeholder="Co máte na srdci?"></textarea></div>
+<form id="contact-form" action="https://formsubmit.co/ajax/jenik1ku@seznam.cz" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Zpráva z webu jan.kubicek – kontaktní formulář">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_autoresponse" value="Děkuji za vaši zprávu! Ozvu se co nejdříve. – Jan Kubíček">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="form-row"><label>Jméno *</label><input type="text" name="name" required maxlength="80" placeholder="Vaše jméno"></div>
+<div class="form-row"><label>E-mail *</label><input type="email" name="email" required maxlength="120" placeholder="vy@firma.cz"></div>
+<div class="form-row"><label>Zpráva *</label><textarea name="msg" required maxlength="3000" placeholder="Co máte na srdci?"></textarea></div>
+<div class="form-row"><label>Kontrolní otázka: kolik je <span id="cap-q">…</span>? *</label><input type="number" name="captcha" id="cap-in" required inputmode="numeric" placeholder="?"></div>
 <button class="btn btn-primary" type="submit">▸ Odeslat zprávu</button>
+<p id="form-status" role="status" aria-live="polite" style="margin-top:.8rem;font-size:.9rem"></p>
 </form>
 </div>
 </div>
@@ -60,5 +66,68 @@ document.querySelectorAll('.nav-links a').forEach(a=>{
   if(a.getAttribute('href')===location.pathname.split('/').pop()||(a.getAttribute('href')==='index.html'&&['','index.html'].includes(location.pathname.split('/').pop())))
     a.classList.add('active');
 });
+</script>
+<script>
+// ===== Odeslání kontaktního formuláře (FormSubmit AJAX + antispam) =====
+(function(){
+  var form = document.getElementById('contact-form');
+  if(!form) return;
+  var status = document.getElementById('form-status');
+  var qEl = document.getElementById('cap-q');
+  var a = 2 + Math.floor(Math.random()*7), b = 1 + Math.floor(Math.random()*8);
+  qEl.textContent = a + ' + ' + b;
+  var answer = a + b;
+  var loadedAt = Date.now();           // časová kontrola: min. 4 s na stránce
+  var LAST = 'jk_last_submit';         // frekvenční limit: 1 zpráva / 5 min
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    status.style.color = '';
+    status.textContent = '';
+
+    if(form._honey && form._honey.value !== '') return;               // honeypot (boti)
+    if(Date.now() - loadedAt < 4000){
+      status.style.color = '#ff6b6b';
+      status.textContent = '// Formulář byl odeslán příliš rychle, zkuste to znovu.';
+      return;
+    }
+    var last = parseInt(localStorage.getItem(LAST) || '0', 10);
+    if(Date.now() - last < 5*60*1000){
+      var wait = Math.ceil((5*60*1000 - (Date.now()-last))/60000);
+      status.style.color = '#ff6b6b';
+      status.textContent = '// Zprávu lze odeslat max. 1× za 5 minut (zkuste za ' + wait + ' min).';
+      return;
+    }
+    if(parseInt(document.getElementById('cap-in').value,10) !== answer){
+      status.style.color = '#ff6b6b';
+      status.textContent = '// Špatná odpověď na kontrolní otázku.';
+      return;
+    }
+    if(!form.name.value.trim() || !form.email.value.trim() || !form.msg.value.trim()){
+      status.style.color = '#ff6b6b';
+      status.textContent = '// Vyplňte prosím všechna povinná pole.';
+      return;
+    }
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = '▸ Odesílám…';
+
+    fetch(form.action, { method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form) })
+    .then(function(res){
+      if(!res.ok) throw new Error('server');
+      localStorage.setItem(LAST, String(Date.now()));
+      form.reset();
+      status.style.color = 'var(--green, #2fbf71)';
+      status.textContent = '✓ Zpráva odeslána – ozvu se co nejdříve.';
+      a = 2 + Math.floor(Math.random()*7); b = 1 + Math.floor(Math.random()*8);
+      qEl.textContent = a + ' + ' + b; answer = a + b;
+    })
+    .catch(function(){
+      status.style.color = '#ff6b6b';
+      status.textContent = '// Odeslání se nezdařilo, zkuste to prosím později.';
+    })
+    .finally(function(){ btn.disabled = false; btn.textContent = '▸ Odeslat zprávu'; });
+  });
+})();
 </script>
 <script src="javascript.js"></script></body></html>
