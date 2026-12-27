@@ -21,7 +21,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // Typing animation for hero title
 const typed=document.getElementById('typed');
 if(typed){
-  const words=['Jan Kubíček','SOC Analyst','Threat Intelligence','Cyber Security'];
+  const words=['Jan Kubíček','Cyber Security','Penetration Testing','Threat Modeling'];
   let wi=0,ci=0,del=false;
   function tick(){
     const w=words[wi];
@@ -42,19 +42,6 @@ filterBtns.forEach(b=>b.addEventListener('click',()=>{
   const f=b.dataset.filter;
   certs.forEach(c=>{c.style.display=(f==='all'||c.dataset.vendor===f)?'':'none'});
 }));
-
-// Toast
-function toast(msg){
-  const t=document.createElement('div');
-  t.className='toast';t.textContent=msg;
-  document.body.appendChild(t);
-  requestAnimationFrame(()=>t.classList.add('show'));
-  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300)},3200);
-}
-
-// Form
-const form=document.getElementById('contact-form');
-if(form){form.addEventListener('submit',e=>{e.preventDefault();form.reset();toast('Zpráva odeslána. Děkuji! ✓')});}
 
 // Year
 const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
